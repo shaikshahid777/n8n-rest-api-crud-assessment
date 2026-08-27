@@ -1,0 +1,198 @@
+{
+  "name": "LMS REST API GET Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "09158f02-e264-434f-b80f-6b20eaf01363",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/posts",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "5"
+            },
+            {
+              "name": "userId",
+              "value": "1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Assessment",
+              "value": "n8n-REST-API"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f511a64a-b630-4e1b-83df-19400d98d071",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://jsonplaceholder.typicode.com/posts",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"title\": \"N8N API Assessment\",\n  \"body\": \"Testing POST request using n8n\",\n  \"userId\": 1\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e184e163-0cf1-4e92-893b-df90e0d54de7",
+      "name": "HTTP Request (POST)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": 1,\n  \"title\": \"Updated N8N Assessment\",\n  \"body\": \"Testing PUT request using n8n\",\n  \"userId\": 1\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "3cc728a0-de70-48c1-b2a3-5b4223248c46",
+      "name": "HTTP Request (PUT)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"title\": \"PATCH Updated Title\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "3c379be1-0a2a-40f2-ae6f-1ecc96ec8fa1",
+      "name": "HTTP Request (PATCH)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "618dc98e-f5a4-4c00-bb14-e4ef5be0b743",
+      "name": "HTTP Request (DELETE)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        720
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request (POST)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request (PUT)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request (PATCH)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request (DELETE)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56074371-a482-43bf-8490-87e6a6b7089e",
+  "meta": {
+    "instanceId": "201381d913fa9e78389f7093cb99cedc70c766251a500f897db19feccfda3bd0"
+  },
+  "nodeGroups": [],
+  "id": "9Cbda9MFsMxY3jb7",
+  "tags": []
+}
